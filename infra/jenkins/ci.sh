@@ -12,7 +12,7 @@ SRC="${CI_SRC:-$WORK/src}"
 M2_REPO=/mnt/d/dev/envi/maven/.m2/repository
 REGISTRY_PUSH=127.0.0.1:5000        # 宿主 daemon 侧
 REGISTRY_PULL=172.17.1.1:5000       # k3s 节点拉取侧
-VERIFY_HOST=${VERIFY_HOST:-host.docker.internal}
+VERIFY_HOST=${VERIFY_HOST:-172.17.0.1}   # Jenkins 容器到宿主 Docker 网关（host.docker.internal 在 Kiri 下不通）
 NS=ds
 APP=jetlinks
 NODE_PORT=30084
@@ -36,7 +36,7 @@ if [ "$SKIP_BUILD" = "true" ]; then
   echo "SKIP_BUILD=true，跳过 Maven / 镜像构建 / 推送"
   [ -f "$SRC/jetlinks-standalone/target/application.jar" ] || { echo "错误：缺少已有产物 application.jar"; exit 1; }
 else
-  echo "本地 m2 缓存：$(du -sh /root/.m2/repository 2>/dev/null | cut -f1 || echo 0)"
+  echo "开始 Maven 构建（使用宿主机本地 m2 缓存）..."
   docker run --rm \
     -v "$M2_REPO:/root/.m2/repository" \
     -v "$SRC:/src" \
