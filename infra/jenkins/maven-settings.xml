@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<settings xmlns="http://maven.apache.org/SETTINGS/1.0.0"
+          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+          xsi:schemaLocation="http://maven.apache.org/SETTINGS/1.0.0 http://maven.apache.org/xsd/settings-1.0.0.xsd">
+    <!-- CI 用：本地仓库由 -Dmaven.repo.local 指定（容器内挂载 /root/.m2/repository） -->
+    <mirrors>
+        <!-- 华为云加速中央仓库，但放行 jetlinks 自己的快照仓库 hsweb-nexus -->
+        <mirror>
+            <id>huaweicloud</id>
+            <mirrorOf>*,!hsweb-nexus</mirrorOf>
+            <url>https://mirrors.huaweicloud.com/repository/maven/</url>
+        </mirror>
+    </mirrors>
+</settings>

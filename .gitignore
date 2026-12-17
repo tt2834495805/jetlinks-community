@@ -1,0 +1,35 @@
+**/pom.xml.versionsBackup
+**/target/
+**/out/
+*.class
+# Mobile Tools for Java (J2ME)
+.mtj.tmp/
+.idea/
+/nbproject
+*.ipr
+*.iws
+*.iml
+
+# Package Files #
+*.jar
+*.war
+*.ear
+*.log
+# virtual machine crash logs, see http://www.java.com/en/download/help/error_hotspot.xml
+hs_err_pid*
+**/transaction-logs/
+!/.mvn/wrapper/maven-wrapper.jar
+*.db
+/data/
+/static/
+/upload
+/ui/upload/
+docker/data
+!demo-protocol-1.0.jar
+application-local.yml
+dev/
+.DS_Store
+.java-version
+# 预编译的模拟器 jar 太大（39MB），不入库
+/simulator/device-simulator.jar
+

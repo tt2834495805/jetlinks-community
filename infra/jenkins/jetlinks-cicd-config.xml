@@ -1,0 +1,55 @@
+<?xml version='1.1' encoding='UTF-8'?>
+<project>
+  <actions/>
+  <description>JetLinks：GitHub 拉取 → Maven 构建 → 推送本地私库(127.0.0.1:5000) → k3s(ds) 滚动发布 → 访问验证</description>
+  <keepDependencies>false</keepDependencies>
+  <properties>
+    <hudson.model.ParametersDefinitionProperty>
+      <parameterDefinitions>
+        <hudson.model.StringParameterDefinition>
+          <name>TAG</name>
+          <description>镜像 tag；留空自动用 build-&lt;构建号&gt;</description>
+          <defaultValue></defaultValue>
+          <trim>true</trim>
+        </hudson.model.StringParameterDefinition>
+        <hudson.model.BooleanParameterDefinition>
+          <name>SKIP_BUILD</name>
+          <description>跳过 Maven/镜像构建/推送，直接用已有 TAG 部署（需同时填写 TAG）</description>
+          <defaultValue>false</defaultValue>
+        </hudson.model.BooleanParameterDefinition>
+        <hudson.model.BooleanParameterDefinition>
+          <name>SKIP_DEPLOY</name>
+          <description>只构建并推送镜像，不发布到 k3s</description>
+          <defaultValue>false</defaultValue>
+        </hudson.model.BooleanParameterDefinition>
+      </parameterDefinitions>
+    </hudson.model.ParametersDefinitionProperty>
+  </properties>
+  <scm class="hudson.scm.NullSCM"/>
+  <canRoam>true</canRoam>
+  <disabled>false</disabled>
+  <blockBuildWhenDownstreamBuilding>false</blockBuildWhenDownstreamBuilding>
+  <blockBuildWhenUpstreamBuilding>false</blockBuildWhenUpstreamBuilding>
+  <triggers/>
+  <concurrentBuild>false</concurrentBuild>
+  <builders>
+    <hudson.tasks.Shell>
+      <command>set -e
+BOOT=/home/zs/ds-ci/jetlinks-boot
+REPO="${REPO_URL:-https://github.com/tt2834495805/jetlinks-community.git}"
+REF="${GIT_REF:-main}"
+rm -rf "$BOOT"
+for i in 1 2 3 4; do
+  if git clone --depth 1 --branch "$REF" "$REPO" "$BOOT"; then break; fi
+  echo "clone 第 $i 次失败，5 秒后重试…"
+  rm -rf "$BOOT"
+  sleep 5
+  if [ "$i" = "4" ]; then exit 1; fi
+done
+export CI_SRC="$BOOT"
+exec bash "$BOOT/infra/jenkins/bootstrap.sh"</command>
+    </hudson.tasks.Shell>
+  </builders>
+  <publishers/>
+  <buildWrappers/>
+</project>
