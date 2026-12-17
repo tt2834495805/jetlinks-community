@@ -34,7 +34,6 @@ echo "TAG=$TAG  SRC=$SRC  commit=$(git -C "$SRC" log -1 --oneline 2>/dev/null ||
 echo "===================== 1. Maven 打包 ====================="
 if [ "$SKIP_BUILD" = "true" ]; then
   echo "SKIP_BUILD=true，跳过 Maven / 镜像构建 / 推送"
-  [ -f "$SRC/jetlinks-standalone/target/application.jar" ] || { echo "错误：缺少已有产物 application.jar"; exit 1; }
 else
   echo "开始 Maven 构建（使用宿主机本地 m2 缓存）..."
   docker run --rm \
